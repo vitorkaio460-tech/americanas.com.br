@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Kaio · Controle de Pix</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: #0b0e11;
+      --surface: #1e2329;
+      --primary: #00c853;
+      --text: #eaeef2;
+      --border: 1px solid #2f363f;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .sharingan {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      object-fit: cover;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+    }
+    .kaio {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      background: #2a313a;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat.online {
+      background: #1f8b4c;
+    }
+    .stat.online i {
+      color: #a3ffb8;
+    }
+    .total-card {
+      background: linear-gradient(145deg, #252d36, #1a2129);
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 36px;
+      border: var(--border);
+    }
+    .total-label {
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: #9aaebf;
+    }
+    .total-value {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+      word-break: break-word;
+    }
+    .card {
+      background: #1f262e;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 32px;
+      border: var(--border);
+    }
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      color: #ffffffdd;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .form-row input, .form-row textarea {
+      flex: 1 1 200px;
+      background: #2f3843;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+    .form-row input[type="file"] {
+      padding: 10px;
+      background: #2f3843;
+    }
+    .form-row input:focus {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .form-row button {
+      background: var(--primary);
+      color: #0b0e11;
+      border: none;
+      border-radius: 40px;
+      padding: 15px 36px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .form-row button:hover {
+      background: #00a844;
+      transform: scale(1.02);
+    }
+    .config-item {
+      margin-bottom: 20px;
+      border-bottom: 1px dashed #3a4653;
+      padding-bottom: 20px;
+    }
+    .config-item label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #bcd0e2;
+    }
+    .current-info {
+      background: #2a333d;
+      border-radius: 16px;
+      padding: 15px;
+      margin-top: 10px;
+      word-break: break-all;
+    }
+    .current-info img {
+      max-width: 200px;
+      max-height: 200px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-clear {
+      background: transparent;
+      border: 1px solid #4f5e6e;
+      color: #cfdeed;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-clear:hover {
+      background: #31404d;
+      border-color: #cfdeed;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 18px;
+      background: #1b222a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      text-align: left;
+      padding: 16px 12px;
+      background: #26313c;
+      color: #bcd0e2;
+      font-weight: 500;
+    }
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #2e3a47;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .valor-col {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-delete {
+      background: none;
+      border: 1px solid #5e6f80;
+      color: #cfdeed;
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-delete:hover {
+      background: #f44336;
+      border-color: #f44336;
+      color: white;
+    }
+    @media (max-width: 600px) {
+      .total-value { font-size: 3rem; }
+      .form-row button { width: 100%; }
+      .container { padding: 18px; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo-area">
+      <img src="https://criticalhits.com.br/wp-content/uploads/2019/10/Sasuke-Wakens-His-Mangekyo-Sharingan.webp" 
+           class="sharingan" 
+           onerror="this.onerror=null; this.src='https://via.placeholder.com/52?text=S'">
+      <h1>Painel <span class="kaio">Kaio</span></h1>
+    </div>
+    <div class="stats">
+      <div class="stat"><i class="fas fa-eye"></i> <span id="acessos-count">0</span></div>
+      <div class="stat"><i class="fas fa-users"></i> <span id="online-count">3</span></div>
+      <div class="stat online"><i class="fas fa-circle" style="color: #00ff88;"></i> <span id="live-count">0</span></div>
+    </div>
+  </div>
+
+  <div class="total-card">
+    <div class="total-label">TOTAL ACUMULADO</div>
+    <div class="total-value" id="total-pix">R$ 0,00</div>
+  </div>
+
+  <!-- CONFIGURAÇÃO DO PIX DO SITE -->
+  <div class="card">
+    <h2><i class="fas fa-cog" style="color: var(--primary);"></i> Configurar Pix do Site</h2>
+    
+    <div class="config-item">
+      <label>Chave Pix (copie e cole):</label>
+      <div class="form-row">
+        <input type="text" id="site-chave" placeholder="ex: email@example.com ou CPF/telefone" value="">
+        <button id="btn-salvar-chave"><i class="fas fa-save"></i> Salvar chave</button>
+      </div>
+      <div class="current-info" id="chave-atual"></div>
+    </div>
+
+    <div class="config-item">
+      <label>Imagem do QR Code (upload):</label>
+      <div class="form-row">
+        <input type="file" id="site-qr-upload" accept="image/png, image/jpeg, image/gif">
+        <button id="btn-salvar-qr"><i class="fas fa-upload"></i> Enviar QR</button>
+      </div>
+      <div class="current-info" id="qr-atual">
+        <div id="qr-preview"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTÓRICO DE PIX (sem adição manual) -->
+  <div class="card">
+    <div class="table-header">
+      <h2 style="margin-bottom:0;"><i class="fas fa-history"></i> Histórico de Pix</h2>
+      <button id="btn-clear-all" class="btn-clear"><i class="fas fa-trash-alt"></i> limpar tudo</button>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Chave</th>
+            <th>Valor</th>
+            <th>Cidade</th>
+            <th>Data</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="pix-list"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // --- contadores de acesso e online (simples) ---
+    let acessos = localStorage.getItem('kaio_acessos') ? parseInt(localStorage.getItem('kaio_acessos')) : 0;
+    acessos += 1;
+    localStorage.setItem('kaio_acessos', acessos);
+    document.getElementById('acessos-count').textContent = acessos;
+    document.getElementById('online-count').textContent = Math.floor(Math.random() * 5) + 2;
+
+    // --- Sistema de visitantes online (real-time) ---
+    const ONLINE_TIMEOUT = 15000; // 15 segundos para considerar offline
+    let onlineUsers = {};
+
+    function atualizarContadorOnline() {
+      const raw = localStorage.getItem('kaio_online_users');
+      const agora = Date.now();
+      if (raw) {
+        try {
+          const users = JSON.parse(raw);
+          onlineUsers = {};
+          for (let id in users) {
+            if (agora - users[id] < ONLINE_TIMEOUT) {
+              onlineUsers[id] = users[id];
+            }
+          }
+        } catch (e) {}
+      }
+      const count = Object.keys(onlineUsers).length;
+      document.getElementById('live-count').textContent = count;
+      localStorage.setItem('kaio_online_users', JSON.stringify(onlineUsers));
+    }
+
+    setInterval(atualizarContadorOnline, 5000);
+    atualizarContadorOnline();
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'kaio_online_users') {
+        atualizarContadorOnline();
+      }
+    });
+
+    // --- elementos do painel ---
+    const siteChaveInput = document.getElementById('site-chave');
+    const btnSalvarChave = document.getElementById('btn-salvar-chave');
+    const chaveAtualEl = document.getElementById('chave-atual');
+    const qrUpload = document.getElementById('site-qr-upload');
+    const btnSalvarQr = document.getElementById('btn-salvar-qr');
+    const qrPreview = document.getElementById('qr-preview');
+
+    // --- Carregar chave salva ---
+    let sitePixKey = localStorage.getItem('kaio_site_pix_key') || '';
+    siteChaveInput.value = sitePixKey;
+    chaveAtualEl.textContent = sitePixKey ? 'Chave atual: ' + sitePixKey : 'Nenhuma chave definida.';
+
+    btnSalvarChave.addEventListener('click', () => {
+      const novaChave = siteChaveInput.value.trim();
+      if (novaChave) {
+        localStorage.setItem('kaio_site_pix_key', novaChave);
+        chaveAtualEl.textContent = 'Chave atual: ' + novaChave;
+        alert('Chave salva com sucesso!');
+      } else {
+        alert('Digite uma chave válida.');
+      }
+    });
+
+    // --- Carregar QR salvo (base64) ---
+    function atualizarPreviewQR() {
+      const qrBase64 = localStorage.getItem('kaio_site_qr');
+      if (qrBase64) {
+        qrPreview.innerHTML = `<img src="${qrBase64}" alt="QR Code" style="max-width:200px; max-height:200px; border:2px solid var(--primary); border-radius:12px;">`;
+      } else {
+        qrPreview.innerHTML = 'Nenhuma imagem de QR Code enviada.';
+      }
+    }
+    atualizarPreviewQR();
+
+    btnSalvarQr.addEventListener('click', () => {
+      const file = qrUpload.files[0];
+      if (!file) {
+        alert('Selecione uma imagem primeiro.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64 = e.target.result;
+        localStorage.setItem('kaio_site_qr', base64);
+        atualizarPreviewQR();
+        alert('QR Code salvo!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // --- Array de pix e funções ---
+    let pixArray = JSON.parse(localStorage.getItem('kaio_pix')) || [];
+
+    const pixListEl = document.getElementById('pix-list');
+    const btnClearAll = document.getElementById('btn-clear-all');
+    const totalEl = document.getElementById('total-pix');
+
+    function calcularTotal() {
+      const total = pixArray.reduce((acc, pix) => acc + (parseFloat(pix.valor) || 0), 0);
+      totalEl.textContent = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function salvar() {
+      localStorage.setItem('kaio_pix', JSON.stringify(pixArray));
+      calcularTotal();
+    }
+
+    function renderizar() {
+      if (!pixListEl) return;
+      pixListEl.innerHTML = '';
+      const sorted = [...pixArray].sort((a,b) => b.id - a.id);
+      sorted.forEach(pix => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${pix.id}</td>
+          <td style="word-break: break-word;">${pix.chave}</td>
+          <td class="valor-col">R$ ${parseFloat(pix.valor).toFixed(2)}</td>
+          <td>${pix.cidade || '-'}</td>
+          <td>${pix.data}</td>
+          <td><button class="btn-delete" onclick="removerPix(${pix.id})"><i class="fas fa-trash"></i></button></td>
+        `;
+        pixListEl.appendChild(tr);
+      });
+      calcularTotal();
+    }
+
+    window.removerPix = function(id) {
+      pixArray = pixArray.filter(p => p.id !== id);
+      salvar();
+      renderizar();
+    };
+
+    btnClearAll.addEventListener('click', () => {
+      if (pixArray.length === 0) return alert('Nada a limpar.');
+      if (confirm('Remover todo o histórico?')) {
+        pixArray = [];
+        salvar();
+        renderizar();
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'kaio_pix') {
+        pixArray = JSON.parse(e.newValue) || [];
+        renderizar();
+      }
+      if (e.key === 'kaio_acessos') {
+        acessos = parseInt(e.newValue) || 0;
+        document.getElementById('acessos-count').textContent = acessos;
+      }
+      if (e.key === 'kaio_site_pix_key') {
+        sitePixKey = e.newValue || '';
+        chaveAtualEl.textContent = sitePixKey ? 'Chave atual: ' + sitePixKey : 'Nenhuma chave definida.';
+        siteChaveInput.value = sitePixKey;
+      }
+      if (e.key === 'kaio_site_qr') {
+        atualizarPreviewQR();
+      }
+    });
+
+    renderizar();
+  })();
+</script>
+</body>
+</html>
